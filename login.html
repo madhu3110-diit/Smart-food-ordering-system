@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #4CAF50, #2E7D32);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.box {
+    background: white;
+    padding: 30px;
+    width: 300px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: green;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: darkgreen;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+<h2>🔐 User Login</h2>
+
+<input type="text" id="email" placeholder="Enter Email">
+<input type="password" id="pass" placeholder="Enter Password">
+
+<button onclick="login()">Login</button>
+</div>
+
+<script>
+function login() {
+    let email = document.getElementById("email").value;
+    let pass = document.getElementById("pass").value;
+
+    if(email !== "" && pass !== "") {
+        localStorage.setItem("user", email);
+        alert("Login Successful!");
+        window.location.href = "index.html";
+    } else {
+        alert("Please enter email and password");
+    }
+}
+</script>
+
+</body>
+</html>

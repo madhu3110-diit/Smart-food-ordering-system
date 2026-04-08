@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Login</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #333, #000);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.box {
+    background: white;
+    padding: 30px;
+    width: 300px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: black;
+    color: white;
+    border: none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+<h2>👨‍💼 Admin Login</h2>
+
+<input type="text" id="u" placeholder="Username">
+<input type="password" id="p" placeholder="Password">
+
+<button onclick="login()">Login</button>
+</div>
+
+<script>
+function login(){
+ if(document.getElementById("u").value=="admin" &&
+    document.getElementById("p").value=="1234"){
+    alert("Admin Login Successful");
+    window.location="dashboard.html";
+ } else {
+    alert("Invalid Login");
+ }
+}
+</script>
+
+</body>
+</html>

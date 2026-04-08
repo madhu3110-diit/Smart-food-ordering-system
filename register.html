@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Create Account</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #4CAF50, #2E7D32);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.box {
+    background: white;
+    padding: 30px;
+    width: 320px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: green;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: darkgreen;
+}
+
+a {
+    color: green;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+<h2>📝 Create Account</h2>
+
+<input type="email" id="email" placeholder="Enter Email">
+<input type="password" id="pass" placeholder="Create Password">
+
+<button onclick="register()">Register</button>
+
+<p>Already have an account? <a href="login.html">Login</a></p>
+</div>
+
+<script>
+function register() {
+    let email = document.getElementById("email").value;
+    let pass = document.getElementById("pass").value;
+
+    if(email === "" || pass === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    // check if already exists
+    let exist = users.find(u => u.email === email);
+    if(exist) {
+        alert("Account already exists!");
+        return;
+    }
+
+    users.push({email: email, password: pass});
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Account created successfully!");
+
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

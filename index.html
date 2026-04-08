@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Food Menu</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f2f2f2;
+    margin: 0;
+}
+
+.header {
+    background: green;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    background: white;
+    width: 250px;
+    margin: 15px;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #ccc;
+    text-align: center;
+}
+
+.card h3 {
+    margin: 10px 0;
+}
+
+.card p {
+    color: gray;
+}
+
+button {
+    background: green;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: darkgreen;
+}
+
+.total {
+    text-align: center;
+    margin: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h2>🍽 Smart Food Ordering System</h2>
+<p>Welcome, <script>document.write(localStorage.getItem("user"))</script></p>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h3>🍗 Chicken Rice</h3>
+<p>RM10 | 500 kcal</p>
+<button onclick="add('Chicken Rice',10,500)">Add</button>
+</div>
+
+<div class="card">
+<h3>🍔 Burger</h3>
+<p>RM6 | 550 kcal</p>
+<button onclick="add('Burger',6,550)">Add</button>
+</div>
+
+<div class="card">
+<h3>🍕 Pizza</h3>
+<p>RM12 | 700 kcal</p>
+<button onclick="add('Pizza',12,700)">Add</button>
+</div>
+
+<div class="card">
+<h3>🍜 Fried Noodles</h3>
+<p>RM8 | 450 kcal</p>
+<button onclick="add('Fried Noodles',8,450)">Add</button>
+</div>
+
+<div class="card">
+<h3>🍟 French Fries</h3>
+<p>RM5 | 300 kcal</p>
+<button onclick="add('French Fries',5,300)">Add</button>
+</div>
+
+<div class="card">
+<h3>🥗 Fruit Salad</h3>
+<p>RM7 | 200 kcal</p>
+<button onclick="add('Fruit Salad',7,200)">Add</button>
+</div>
+
+<div class="card">
+<h3>🍝 Spaghetti</h3>
+<p>RM9 | 600 kcal</p>
+<button onclick="add('Spaghetti',9,600)">Add</button>
+</div>
+
+<div class="card">
+<h3>🍦 Ice Cream</h3>
+<p>RM4 | 250 kcal</p>
+<button onclick="add('Ice Cream',4,250)">Add</button>
+</div>
+
+</div>
+
+<div class="total">
+<h3>Total Price: RM <span id="p">0</span></h3>
+<h3>Total Calories: <span id="c">0</span> kcal</h3>
+<button onclick="order()">Place Order</button>
+</div>
+
+<script>
+let price=0, cal=0, items=[];
+
+function add(i,p,c){
+ items.push(i);
+ price+=p;
+ cal+=c;
+
+ document.getElementById("p").innerText=price;
+ document.getElementById("c").innerText=cal;
+}
+
+function order(){
+ let o=JSON.parse(localStorage.getItem("orders"))||[];
+
+ o.push({
+  user:localStorage.getItem("user"),
+  items:items.join(", "),
+  total:price,
+  calories:cal,
+  date:new Date().toLocaleString()
+ });
+
+ localStorage.setItem("orders",JSON.stringify(o));
+
+ alert("Order placed successfully!");
+
+ items=[]; price=0; cal=0;
+ document.getElementById("p").innerText=0;
+ document.getElementById("c").innerText=0;
+}
+</script>
+
+</body>
+</html>

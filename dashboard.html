@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+    text-align: center;
+}
+
+h2 {
+    background: black;
+    color: white;
+    padding: 15px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 80%;
+    margin: 20px auto;
+    background: white;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+th {
+    background: black;
+    color: white;
+}
+
+tr:hover {
+    background: #f1f1f1;
+}
+</style>
+
+</head>
+
+<body onload="loadOrders()">
+
+<h2>📊 Admin Dashboard</h2>
+
+<table>
+<tr>
+<th>Order ID</th>
+<th>User</th>
+<th>Items</th>
+<th>Total Price (RM)</th>
+<th>Total Calories</th>
+<th>Date</th>
+</tr>
+
+<tbody id="data"></tbody>
+
+</table>
+
+<script>
+function loadOrders() {
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    let table = document.getElementById("data");
+
+    if (orders.length === 0) {
+        table.innerHTML = "<tr><td colspan='6'>No Orders Available</td></tr>";
+    }
+
+    orders.forEach((o, index) => {
+        table.innerHTML += `
+        <tr>
+        <td>${index + 1}</td>
+        <td>${o.user}</td>
+        <td>${o.items}</td>
+        <td>${o.total}</td>
+        <td>${o.calories}</td>
+        <td>${o.date}</td>
+        </tr>`;
+    });
+}
+</script>
+
+</body>
+</html>
